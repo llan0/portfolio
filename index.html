@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lan</title>
+        <meta name="google-adsense-account" content="ca-pub-4815512666847541" />
+        <link rel="stylesheet" href="style.css" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='white'>░</text></svg>"
+        />
+    </head>
+    <body>
+        <div class="terminal">
+            <div class="output-block">
+                <div class="prompt" data-cmd="whoami"></div>
+                <pre class="ascii-art">
+░▒▓██████▓▒░░▒▓█▓▒░      ░▒▓█▓▒░       ░▒▓██████▓▒░░▒▓███████▓▒░
+░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░
+░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░
+░▒▓████████▓▒░▒▓█▓▒░      ░▒▓█▓▒░      ░▒▓████████▓▒░▒▓█▓▒░░▒▓█▓▒░
+░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░
+░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░
+░▒▓█▓▒░░▒▓█▓▒░▒▓████████▓▒░▒▓████████▓▒░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░</pre
+                >
+            </div>
+
+            <div class="output-block">
+                <div class="prompt" data-cmd="neofetch"></div>
+                <div class="system-info">
+                    <div class="stat-line">
+                        <span class="stat-label">User:</span>
+                        <span>lan@lan</span>
+                    </div>
+                    <div class="separator">------------------------</div>
+                    <div class="stat-line">
+                        <span class="stat-label">OS:</span>
+                        <span>Hannah Montana Linux</span>
+                    </div>
+                    <div class="stat-line">
+                        <span class="stat-label">Host:</span>
+                        <span>HAL-9000</span>
+                    </div>
+                    <div class="stat-line">
+                        <span class="stat-label">Uptime:</span>
+                        <span id="uptime">loading...</span>
+                    </div>
+                    <div class="stat-line">
+                        <span class="stat-label">Resolution:</span>
+                        <span id="resolution">1920x1080</span>
+                    </div>
+                    <div class="stat-line">
+                        <span class="stat-label">Memory:</span>
+                        <span>100.0%</span>
+                    </div>
+                    <div class="stat-line">
+                        <span class="stat-label">CPU Usage:</span>
+                        <span>100.0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="output-block">
+                <div class="prompt" data-cmd="about"></div>
+                <div class="about-text">
+                    I'm allan george - an engineer & a human with a passion for
+                    software development & cloud computing. I enjoy learning new
+                    technologies, working out, roadtrips, hiking... and so on
+                </div>
+            </div>
+
+            <div class="output-block">
+                <div class="prompt" data-cmd="socials"></div>
+                <div>
+                    [<a
+                        href="https://github.com/llan0"
+                        class="link"
+                        target="_blank"
+                        >github</a
+                    >]
+                </div>
+                <div>
+                    [<a
+                        href="https://linkedin.com/in/allgeo"
+                        class="link"
+                        target="_blank"
+                        >linkedin</a
+                    >]
+                </div>
+            </div>
+
+            <div class="output-block">
+                <div class="prompt" data-cmd="toggle"></div>
+                <div class="theme-toggle">
+                    <span class="theme-option" data-theme="dark">dark</span> |
+                    <span class="theme-option" data-theme="light">light</span>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const start = Date.now();
+                function formatUptime(ms) {
+                    let s = Math.floor(ms / 1000);
+                    const days = Math.floor(s / 86400);
+                    s %= 86400;
+                    const hours = Math.floor(s / 3600);
+                    s %= 3600;
+                    const minutes = Math.floor(s / 60);
+                    const seconds = s % 60;
+                    return `${days}d ${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+                }
+                function update() {
+                    const el = document.getElementById("uptime");
+                    if (el) el.textContent = formatUptime(Date.now() - start);
+                }
+                update();
+                setInterval(update, 1000);
+            })();
+
+            // Update resolution
+            function updateResolution() {
+                const resolution = `${window.innerWidth}x${window.innerHeight}`;
+                document.getElementById("resolution").textContent = resolution;
+            }
+
+            window.addEventListener("resize", updateResolution);
+            updateResolution();
+
+            // Theme toggle
+            const themeOptions = document.querySelectorAll(".theme-option");
+            const root = document.documentElement;
+
+            // Load saved theme or default to dark
+            const savedTheme = localStorage.getItem("theme") || "dark";
+            setTheme(savedTheme);
+
+            themeOptions.forEach((option) => {
+                option.addEventListener("click", () => {
+                    const theme = option.dataset.theme;
+                    setTheme(theme);
+                    localStorage.setItem("theme", theme);
+                });
+            });
+
+            function setTheme(theme) {
+                themeOptions.forEach((opt) => {
+                    opt.classList.toggle("active", opt.dataset.theme === theme);
+                });
+
+                if (theme === "light") {
+                    root.style.setProperty("--bg", "#ffffff");
+                    root.style.setProperty("--text", "#2c3e50");
+                    root.style.setProperty("--prompt", "#34495e");
+                    root.style.setProperty("--dim", "#95a5a6");
+                } else {
+                    root.style.setProperty("--bg", "#000000");
+                    root.style.setProperty("--text", "#98b395");
+                    root.style.setProperty("--prompt", "#98b395");
+                    root.style.setProperty("--dim", "#4a5a4a");
+                }
+            }
+        </script>
+    </body>
+</html>
